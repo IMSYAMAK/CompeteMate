@@ -1,0 +1,90 @@
+<div class="register-container min-vh-100 d-flex align-items-center py-5">
+  <div class="container">
+    <div class="row justify-content-center">
+      <div class="col-lg-5 col-md-7">
+
+        <div class="card shadow-lg border-0 rounded-4 overflow-hidden">
+          <!-- Header -->
+          <div class="card-header bg-gradient text-white text-center py-5 position-relative">
+            <h2 class="mb-0 fw-bold display-5">
+              <i class="bi bi-trophy-fill me-3"></i>CompeteMate
+            </h2>
+            <!-- This text will now be 100% visible and beautiful -->
+            <p class="mb-0 mt-3 fs-4 fw-semibold text-white">
+              Create your account in seconds
+            </p>
+          </div>
+
+          <!-- Form Body -->ś
+          <div class="card-body p-5">
+
+            <form (ngSubmit)="onSubmit()" #registerForm="ngForm">
+
+              <!-- Full Name -->
+              <div class="mb-4">
+                <label class="form-label fw-semibold">Full Name</label>
+                <input type="text" class="form-control form-control-lg rounded-pill"
+                       placeholder="Enter your full name"
+                       required [(ngModel)]="user.name" name="name">
+              </div>
+
+              <!-- Email -->
+              <div class="mb-4">
+                <label class="form-label fw-semibold">Email Address</label>
+                <input type="email" class="form-control form-control-lg rounded-pill"
+                       placeholder="you@example.com"
+                       required email [(ngModel)]="user.email" name="email">
+              </div>
+
+              <!-- College Name -->
+              <div class="mb-4">
+                <label class="form-label fw-semibold">College / University</label>
+                <input type="text" class="form-control form-control-lg rounded-pill"
+                       placeholder="e.g. IIT Bombay, Stanford University"
+                       required [(ngModel)]="user.collegeName" name="collegeName">
+              </div>
+
+              <!-- Password -->
+              <div class="mb-4">
+                <label class="form-label fw-semibold">Password</label>
+                <input type="password" class="form-control form-control-lg rounded-pill"
+                       placeholder="Minimum 6 characters"
+                       required minlength="6" [(ngModel)]="user.password" name="password">
+              </div>
+
+              <!-- Confirm Password -->
+              <div class="mb-4">
+                <label class="form-label fw-semibold">Confirm Password</label>
+                <input type="password" class="form-control form-control-lg rounded-pill"
+                       placeholder="Type password again"
+                       required [(ngModel)]="user.confirmPassword" name="confirmPassword">
+              </div>
+
+              <!-- Submit Button -->
+              <button type="button" (click)="onSubmit()"
+                      class="btn btn-primary btn-lg w-100 rounded-pill shadow-sm mt-3"
+                      [disabled]="!registerForm.valid || user.password !== user.confirmPassword">
+                <i class="bi bi-person-add me-2"></i>
+                Create Account
+              </button>
+            </form>
+
+            <div class="text-center mt-4">
+              <p class="text-muted mb-0">
+                Already have an account?
+                <a routerLink="/login" class="fw-bold text-primary text-decoration-none">
+                  Login here
+                </a>
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <div class="text-center mt-4 text-muted small">
+          <i class="bi bi-shield-lock me-1"></i>
+          Your information is secure and never shared.
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

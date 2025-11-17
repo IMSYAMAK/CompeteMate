@@ -1,0 +1,71 @@
+.hero-section {
+  background: linear-gradient(135deg, #2575fc 0%, #6a11cb 100%);
+  position: relative;
+  color: white;
+}
+
+.hero-gradient {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to right, rgba(37, 117, 252, 0.95), rgba(106, 17, 203, 0.8));
+  z-index: 1;
+}
+
+.hero-section > .container {
+  position: relative;
+  z-index: 2;
+}
+
+.hero-img {
+  max-width: 100%;
+  border: 8px solid rgba(255, 255, 255, 0.2);
+  transition: transform 0.4s ease;
+}
+
+.hero-img:hover {
+  transform: scale(1.03);
+}
+
+.hover-lift {
+  transition: all 0.3s ease;
+}
+
+.hover-lift:hover {
+  transform: translateY(-10px);
+  box-shadow: 0 20px 40px rgba(0,0,0,0.1) !important;
+}
+
+.step-circle {
+  width: 80px;
+  height: 80px;
+  background: linear-gradient(135deg, #2575fc, #6a11cb);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  font-size: 2rem;
+  font-weight: bold;
+}
+
+.step-number {
+  font-size: 2.2rem;
+}
+
+.winner-avatar {
+  width: 120px;
+  height: 120px;
+  object-fit: cover;
+  border: 5px solid white;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+  .display-3 {
+    font-size: 3.5rem;
+  }
+  .hero-img {
+    margin-top: 3rem;
+  }
+}

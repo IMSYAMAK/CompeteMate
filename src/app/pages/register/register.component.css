@@ -1,0 +1,78 @@
+.register-container {
+  background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+}
+
+.card {
+  border-radius: 1.5rem !important;
+}
+
+.card-header.bg-gradient {
+  background: linear-gradient(90deg, #2575fc 0%, #6a11cb 100%);
+}
+
+.form-control {
+  padding: 0.75rem 1.5rem;
+  border: 2px solid #e0e0e0;
+  transition: all 0.3s ease;
+}
+
+.form-control:focus {
+  border-color: #2575fc;
+  box-shadow: 0 0 0 0.25rem rgba(37, 117, 252, 0.15);
+}
+
+.btn-primary {
+  background: linear-gradient(90deg, #2575fc, #6a11cb);
+  border: none;
+  padding: 0.9rem 1.5rem;
+  font-weight: 600;
+  transition: all 0.3s ease;
+}
+
+.btn-primary:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 10px 25px rgba(37, 117, 252, 0.4);
+}
+
+.btn-primary:disabled {
+  background: #a0aec0;
+  transform: none;
+  box-shadow: none;
+}
+
+.form-check-input:checked {
+  background-color: #2575fc;
+  border-color: #2575fc;
+}
+
+/* Add smooth entrance animation */
+.card {
+  animation: fadeInUp 0.7s ease-out;
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+.card-header {
+  background: linear-gradient(90deg, #2575fc 0%, #6a11cb 100%) !important;
+  position: relative;
+}
+
+/* Optional: add a subtle dark overlay at the bottom so text always pops */
+.card-header::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 60%;
+  background: linear-gradient(transparent, rgba(0,0,0,0.2));
+  pointer-events: none;
+}
