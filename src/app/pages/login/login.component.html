@@ -1,1 +1,72 @@
-<p>login works!</p>
+<div class="login-container min-vh-100 d-flex align-items-center py-5">
+  <div class="container">
+    <div class="row justify-content-center">
+      <div class="col-lg-5 col-md-7">
+
+        <div class="card shadow-lg border-0 rounded-4 overflow-hidden">
+          <!-- Header - Same as Register -->
+          <div class="card-header bg-gradient text-white text-center py-5">
+            <h2 class="mb-0 fw-bold display-5">
+              <i class="bi bi-trophy-fill me-3"></i>CompeteMate
+            </h2>
+            <p class="mb-0 mt-3 fs-4 fw-semibold">
+              <strong>Welcome back, Champion!</strong>
+            </p>
+          </div>
+
+          <!-- Form Body -->
+          <div class="card-body p-5">
+
+            <form (ngSubmit)="onSubmit()" #loginForm="ngForm">
+
+              <!-- Email -->
+              <div class="mb-4">
+                <label class="form-label fw-semibold">Email Address</label>
+                <input type="email"
+                       class="form-control form-control-lg rounded-pill"
+                       placeholder="you@example.com"
+                       required email
+                       [(ngModel)]="credentials.email"
+                       name="email">
+              </div>
+
+              <!-- Password -->
+              <div class="mb-4">
+                <label class="form-label fw-semibold">Password</label>
+                <input type="password"
+                       class="form-control form-control-lg rounded-pill"
+                       placeholder="Enter your password"
+                       required minlength="6"
+                       [(ngModel)]="credentials.password"
+                       name="password">
+              </div>
+
+              <!-- Submit Button -->
+              <button type="submit"
+                      class="btn btn-primary btn-lg w-100 rounded-pill shadow-sm mt-3"
+                      [disabled]="!loginForm.valid">
+                <i class="bi bi-box-arrow-in-right me-2"></i>
+                Login to Dashboard
+              </button>
+            </form>
+
+            <!-- Footer Links -->
+            <div class="text-center mt-4">
+              <p class="text-muted mb-0">
+                Don't have an account?
+                <a routerLink="/register" class="fw-bold text-primary text-decoration-none">
+                  Register here
+                </a>
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <div class="text-center mt-4 text-muted small">
+          <i class="bi bi-shield-lock me-1"></i>
+          Secure login • Your data is encrypted
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
